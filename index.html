@@ -1,0 +1,2945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    /*https://colorsphere.app/#dot=false&harmony=Six-Tone&hue=84&saturation=100&lightness=59&quantize=0&space=RYB&theme=dark&vision=Tritanomaly*/
+
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+	
+	scroll-behavior: smooth;
+scrollbar-color:#FFC492 #FE3445;
+}
+::selection {
+    background-color: #FE3445;
+    color: white;
+}
+
+body {
+	font-family: 'Alegreya Sans SC', sans-serif;
+	background: #FFC492;
+	color: #333;
+	background-image:url(https://raw.githubusercontent.com/Giusley/candyShopStore/refs/heads/main/img/bgrepeat.png);
+background-repeat:repeat;
+	background-size:50%;
+	background-attachment:fixed;
+	overflow-y: scroll;
+	overflow-x:none;
+	scrollbar-color:#FFC492 #FE3445;
+	scrollbar-width: thin;
+}
+
+header {
+	background: #fe3445ee;
+	color: white;
+	padding: 1rem 2rem;
+	display: flex;
+	position:fixed;
+	width:100vw;
+	max-height:calc(12vh - 1rem);
+	align-items: center;
+	justify-content: space-between;
+	font-weight: bold;
+	border-radius: 0;
+	overflow: hidden;
+	z-index: 1000;
+	
+}
+#menuToggle {
+  display: none;
+	position:fixed;
+	
+  align-items: center;
+  gap: 0.5rem;
+  background: white;
+  color: #ff69b4;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s ease;
+  overflow: hidden;
+  position: relative;
+}
+
+#menuToggle i {
+  font-size: 1rem;
+}
+
+.logo {
+  display: flex;
+	 flex: 1;
+  align-items: center;
+	align-content: center;
+    justify-content: center;
+  gap: 0.35rem;
+  font-family: 'Alegreya Sans SC', sans-serif;
+  height: 100%;
+  line-height: 1;
+  max-height: 100%;
+  flex-wrap: wrap;
+	cursor: pointer;
+	user-select:none;
+}
+
+.logo-part {
+  color: #fff;
+  position: relative;
+  display: inline-block;
+  text-shadow:
+    1px 1px 0 #000000ff,
+    2px 2px 0 #00000022,
+    3px 3px 0 #00000011;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transform: scale(1);
+	cursor: pointer;
+	transition: all 0.4s 50ms ease-in-out allow-discrete;
+}
+
+.logo-part.small {
+  font-size: calc(12vh * 0.4);
+}
+
+.logo-part.small:nth-of-type(1) {
+  text-decoration: oblique;
+	transform:rotate(-20deg) translateX(1px) skew(-22deg, 2deg) rotateZ(10deg) scale(.9);
+	z-index:1;
+}
+
+.logo-part.small:nth-of-type(3) {
+  font-style: oblique;
+	transform:rotate(20deg) translateX(-4px) skew(22deg, 2deg) rotateZ(-10deg) scale(.9);
+	z-index:1;
+}
+
+.logo-part.large {
+  font-size: calc(12vh * 0.65);
+  color: #FCD0E5;
+	transform: scale(1.14, 1.3);
+	z-index:2;
+}
+
+/* Hover opcional */
+.logo:hover .logo-part {
+  transform: translateY(-1px);
+	
+  
+}
+
+.search-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 350px;
+  height: 50px;
+	margin: 0 auto;
+  background-color: white;
+  border-radius: 8pt;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+#searchInput {
+  flex: 1;
+  height: 100%;
+  border: none;
+  outline: none;
+  padding: 0 1rem;
+  padding-right: 2.75rem; /* espaço pro ícone */
+  font-size: 1rem;
+  border-radius: 0;
+  background: transparent;
+}
+
+.search-icon {
+  position: absolute;
+  right: 0.4rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: #fe3445ee;
+	background: radial-gradient(circle, #fe3443 0%, #fe3445 50%, #fe3466 100%);
+  color: white;
+  padding: 0.4rem 0.6rem;
+  border-radius: 6pt;
+  font-size: 1rem;
+  pointer-events: none; 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.results-list {
+  position: fixed;
+	top:0;
+	right:0;
+	translate:-5.85em 9vh;
+  background: #fe3445ee;
+	color:#FFC492;
+  border: 0px solid #ccc;
+  border-radius: 0 0 9pt 9pt;
+  width: 25%;
+  margin-top: 5px;
+  z-index: 999;
+  max-height: 40vh;
+  overflow-y: auto;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  font-family: 'Alegreya Sans SC';
+	scrollbar-color:#FFC492 #FE3445;
+}
+
+.results-list div {
+  padding: 10px;
+  border-bottom: 1px solid #f0f0f0;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.results-list div:hover {
+  background-color: #FF6A5E;
+}
+
+.result-item span {
+  display: inline-block;
+  max-width: calc(100% - 1em);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: middle;
+}
+
+.result-thumb{
+	width: 36px;
+  height: 36px;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-right: 10px;
+  box-shadow: 0 0 4px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease;
+}
+
+.cart-button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: white;
+  color: #fe3445ee;
+  border: none;
+  padding: 0.5rem 1rem;
+	margin-left:1.4em;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s ease;
+  overflow: hidden;
+  position: relative;
+}
+
+.cart-button i {
+  font-size: 1rem;
+}
+
+
+.cart-label {
+  white-space: nowrap;
+  max-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: 
+    max-width 0.4s ease,
+    opacity 0.3s ease 0.1s,
+    margin-left 0.3s ease;
+  margin-left: 0;
+}
+
+
+.cart-button:hover .cart-label {
+  max-width: 100px;
+  opacity: 1;
+  margin-left: 0.5rem;
+}
+
+
+.layout {
+	padding:0;
+	width:100%;
+	max-width:100vw;
+	justify-content: flex-start;
+	align-items: flex-start;
+	user-select:none;
+	display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 0;
+}
+
+nav {
+	width: clamp(10%, 200px, 20vw);
+	padding-top:12vh;padding-bottom:12vh;
+	position:fixed;transform:translateX(-2pt);
+	z-index:9;
+	background: transparent;
+	backdrop-filter:blur(5px);
+}
+
+nav>ul {
+	list-style: none;
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+	width:-webkit-fill-available;
+	background-color:#ffffffc4;
+	border-radius:0px 8px 8px 0;
+}
+
+nav>ul>li {
+	display:flex;
+	align-items: center;
+	width:clamp(fit-content, 200px, 20vw);
+	height:calc(86vh / 9 - 0.75em);
+	padding: 0.5rem;
+	border-radius: 0 8px 8px 0;
+	cursor: pointer;
+	background: #ffe0ef92;
+	a{
+		color:#666;
+		text-decoration:none;
+		font-size:clamp(1.15rem, 100%, 2rem);
+	}
+}
+
+nav li:hover {
+	background: #D455A660;
+	font-weight: bold;
+	transform:translateX(0pt);
+	a{color:#fff;}
+}
+nav li.active{
+	background: #fe3445ee;
+	transform:translateX(2pt);
+	a{color:#fff;}
+}
+
+#randomizedProducts{
+	width:clamp(100px, 80vw, 100vw);
+	margin-left:calc(200px + 1em);
+	margin-top:0;
+	margin-bottom:.1em;
+	padding-top:2em;
+	display: flex;
+	flex-direction:row;
+  align-items: stretch;
+  justify-content: space-between;
+  align-self: flex-start;
+	overflow:auto;
+	overflow-y:hidden;
+	gap: 1.5rem;
+	background: #ffffffc4;
+   
+    border-radius: 12px;
+	box-sizing:border-box;
+	scrollbar-color: #FE3445 #fff;
+	scrollbar-gutter: stable;
+	button,strong{display:none;}
+}
+
+
+#randomizedProductsTitle {
+  width:fit-content;
+  transform-origin: left top;
+	left:calc(50% - 2em);
+	justify-self: center;
+	place-content:center;
+	align-self:start;
+  position: relative;
+  top: -1em;
+	contain: size;
+  user-select:none;
+  font-size: 1.62em;
+  font-weight: bold;
+  white-space: nowrap;
+  color: #000;
+  background-color: red;
+  padding: 0;
+  text-decoration:none;
+    font-style: oblique;
+  border-radius: 5px;
+  z-index: 0;
+   
+	opacity:0.5;
+}
+#randomizedProducts .product-card {
+  
+	flex-shrink: 1;
+	/*place-content:flex-start;*/
+	margin-top:.5rem;
+	margin-left:.5rem;
+  box-shadow: 0 0 8px rgba(0,0,0,0.2);
+  border-radius: 10px;
+  background: transparent;
+  padding: .75rem;
+	cursor:pointer;
+	animation: none;
+	h2{position:relative;}
+	img{width:70%;max-width:200px;height:auto;translate:0 0;top:-5%};
+	p{display:none};
+	h2{font-size:.78rem;};
+}
+
+#randomizedProducts .product-card:hover {background-color: #FF6A5E;color:white;}
+main {
+	flex: 1;
+	display: flex;
+	justify-content: flex-start;
+	align-items: stretch;
+	flex-direction: column;
+	gap: 0;
+	padding-top:12vh;
+	padding-bottom:12vh;
+	overflow-x: hidden;
+	min-width: fit-content;
+	width:100vw;
+	max-width:100%;
+}
+
+main section {
+	display:none;  
+	background: #ffffffc4;
+	padding: 0;
+	margin-bottom: 0.75em;
+	border-radius: 12px;
+	box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+	flex-direction: column;
+	justify-content: flex-start;
+	align-items: stretch;
+	width: calc(100% -1em);
+	margin-left: calc(200px + 1em);
+	scroll-margin-top: 14vh;
+	
+}
+
+
+main>section>h2 {
+	 width:fit-content;
+  transform-origin: left top;
+	left:calc(50% - 1.62em);
+	justify-self: center;
+	place-content:center;
+	align-self:start;
+  position: relative;
+  top: 0;
+	contain: size;
+  user-select:none;
+  font-size: 1.62em;
+  font-weight: bold;
+  white-space: nowrap;
+  color: #000;
+  background-color: red;
+  padding: 0;
+  text-decoration:none;
+    font-style: oblique;
+  border-radius: 5px;
+  z-index: 0;
+	opacity:0.5;
+}
+
+.product-grid {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(20%, 1fr));
+	gap: 1.5rem;
+	width: 100%;
+	padding: 0 1rem;
+	padding-top:2em;
+}
+
+.product-card {
+  background: #D455A699;
+	cursor:pointer;
+background: radial-gradient(circle, rgba(212, 85, 166, 0.32) 0%, rgba(87, 199, 133, 0.32) 50%, rgba(237, 221, 83, 0.32) 100%);
+  padding: 1rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+	margin-bottom: 1rem;
+	transform: translateY(2px);
+	filter:opacity(0.92);
+}
+.product-card.reveal {
+  animation: reveal 0.6s ease-out forwards;
+}
+
+@keyframes reveal {
+  from { opacity: 0; transform:scale(0.9)}
+  to { opacity:1;ransform:scale(1)}
+}
+
+.product-card:hover {
+	background-color: #FF6A5E;color:white;
+  transform: translateY(0px);filter:opacity(1);
+	.cardImg{
+		filter: drop-shadow(0 0 6px #FE3445);
+		transition:transform 48ms ease-in-out;
+		transform:scale(1.22);
+	}
+	strong{color:#ffc73d;transform:scale(1.45);filter:drop-shadow(0px 0px 0px #fff)}
+	p{font-weight: 420;color:#ffffffcc;}
+	button{
+  	background-color: #d52e3eaa; /* tom um pouco mais escuro */
+	}
+}
+
+.product-card h2 {
+  font-size: 1.25rem;
+  margin-bottom: 0.25rem;
+}
+
+.cardImg{
+	width:clamp(64px, 60%, 512px);
+	height:auto;
+	display:block;position:relative;
+	filter: drop-shadow(0 0 3px #D455A6);
+}
+
+.product-card p {
+  font-size: 0.95rem;
+  color: #555;
+  margin-bottom: 0.25rem;
+	text-wrap: pretty;
+	max-inline-size: 25ch;
+	text-align:left;
+	padding-right:0.5rem;
+}
+
+.product-card strong {
+  font-size: 1.2rem;
+  color: #FE3445; /* nova cor */
+}
+
+.product-card button {
+  background-color: #D455A677; /* nova cor */
+  color: white;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  font-weight: bold;
+}
+
+.product-card button:hover {
+  background-color: #d52e3e; /* tom um pouco mais escuro */
+}
+
+
+
+footer {
+	background: #fe3445ee;
+	color: white;
+	padding: 1rem .2rem;
+	display: flex;
+	position:fixed;
+	bottom:0;
+	width:100%;
+	line-height:.89em;
+	height:fit-content;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	gap:.42rem;
+	font-size: 0.8rem;
+	margin-top: 2rem;
+	font-weight: 100;
+	border-radius: 0;
+	z-index: 1000;
+}
+#overlayPopover {
+  position: fixed;
+	width:100vw;
+	height:100vh;
+  inset: 0;
+	display:none;
+  background-color: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(2px);
+  z-index: 998;
+	transform-origin:top right;
+	transition: opacity 0.3s ease;
+  opacity: 0;
+  pointer-events: none;
+}
+#overlayPopover.active {
+  display: block;
+  opacity: 1;
+  pointer-events: all;
+}
+
+#itemPopover {
+background: #D455A6ff;
+background: radial-gradient(circle, rgba(212, 185, 226, 0.99) 0%, rgba(187, 199, 233, 0.99) 50%, rgba(237, 221, 183, 0.99) 100%);
+  width: calc(76vw - 1em);
+  height: calc(100vh - 1em);
+  border-radius: 12px;
+	user-select:none;
+  border: solid 0px #D455A6;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s;
+  display: flex;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform-origin: right top;
+   perspective-origin: right top;
+	transform: translate(-50%, -50%) scale(0);
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  justify-content: center;
+  gap: 0;z-index: 999;
+	
+	padding: 1em;
+  
+  overflow-y: auto;
+	
+}
+[popover]:-internal-popover-in-top-layer::backdrop {
+    position: fixed;
+    background-color: #00000088;
+    pointer-events: none !important;
+    inset: 0px;
+	filter: drop-shadow(2px 4px 6px black);
+}
+.close-btn {
+  position: fixed;
+	display:flex;
+  top: 2px;
+  right: 2px;
+	translate:-4px -3px;
+  border: none;
+  background: transparent;
+  font-size: 1.75rem;
+  font-weight: bold;
+  cursor: pointer;
+  color: #666;
+  transition: color 0.2s ease;
+	z-index:10;
+}
+
+.close-btn:hover {
+  color: #ff4444;
+}
+.product-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+	justify-content: center;
+  align-items: center;
+	width: -webkit-fill-available;
+	min-height: 50vh;
+	position:absolute;
+	top:0;
+}
+
+.product-title {
+  font-size: 1.64rem;
+  margin: 0 auto;
+	display: inline;
+	position: static;
+  text-align: center;
+  margin-top: 0.5em;
+	width:calc(100% - 1.5rem);
+	
+	z-index:0;
+}
+
+.product-meta {
+  display: inline;
+  font-size: 1.05rem;
+  color: #888;
+	 position: static;
+  text-align: center;
+  margin-top: 0.5em;
+
+	width:calc(77% - 1.5rem);
+	z-index:0;
+}
+
+
+
+.align-product{
+	display:flex;
+	flex-direction: row;
+  flex-wrap: nowrap;
+  align-content: flex-start;
+  justify-content: center;
+  align-items: flex-start;
+	width:100%;
+}
+.product-image {
+  width: calc(40% - 1em);
+	max-width:512px;
+	height:auto;
+	position:relative;
+  object-fit: contain;
+	z-index:0;
+  border-radius: 8px;
+  background-color: transparent;
+	align-self: center;
+	translate:1em 0;
+	animation: floatUpDown 5s ease-in-out infinite;
+  transition: transform 2.6s ease-in-out;
+}
+
+@keyframes floatUpDown {
+  0%   { transform: translateY(0); }
+  50%  { transform: translateY(-10px); }
+  100% { transform: translateY(0); }
+}
+
+
+.product-description {
+  font-size: 1.46rem;
+  color: #555;
+  line-height: 1.5;
+	padding:0;
+	width:calc(100% - 1.5em);
+	margin-left:1em;
+	padding-right:1em;
+	margin-top:0;
+	max-inline-size:30ch;
+	z-index:2;
+	position:relative;
+	align-self: center;
+}
+.align-price{
+	display:flex;
+	flex-direction: row;
+  flex-wrap: nowrap;
+  align-content: flex-start;
+  justify-content: end;
+  align-items: flex-start;
+	margin:0 auto;
+	position:relative;
+	width: 55vw;
+	height:auto;
+}
+.price-row {
+  display: flex;
+	flex-direction:column;
+  justify-content: flex-end;
+  align-items: center;
+  font-size: 1.55em;
+  padding: 0.05rem;
+	width:calc(100% - 1.55em);
+	translate:0 0;
+	position:relative;
+}
+
+.label {
+  font-weight: bold;
+  color: #333;
+	justify-content:end;
+	
+	min-width:33%;
+}
+
+.item-price,
+.item-price-total {
+  font-weight: bold;
+  color: #222;
+	min-width:33%;
+}
+
+.quantity-control {
+  display: flex;
+  justify-content:center;
+  gap: 0.4rem;
+	min-width:33%;
+}
+
+.qty-btn {
+  width: 30px;
+  height: 30px;
+  font-size: 1.2rem;
+  border: none;
+  background: #f0f0f0;
+  color: #333;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.qty-btn:hover {
+  background: #e0e0e0;
+}
+
+.qty-input {
+  width: 50px;
+  text-align: center;
+  font-size: 1rem;
+  padding: 0.3rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.actions {
+  display: flex;width:50%;
+	position:fixed;margin-bottom:0;
+  justify-content: space-between;
+  bottom:0;
+	margin-bottom: 0.55rem;
+  gap: 0;
+}
+
+.add-to-cart-btn,
+.cancel-btn {
+ padding: 0.6rem;
+	margin:0 auto;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: bold;
+  cursor: pointer;
+  border: none;
+  transition: background 0.2s ease;
+	
+	max-width:33%;
+	display:flex;
+	justify-content: center;
+  align-items: center;
+	z-index:999;
+}
+
+.add-to-cart-btn {
+  background-color: #FE3445;
+	display:flex;
+	justify-content: center;
+    align-items: center;
+  color: white;
+	i{font-size:2em;}
+	span{
+		white-space: wrap;
+    max-width: 100%;
+    opacity: 0.8;
+		display:flex;
+    overflow: hidden;
+    transition: all 0.6s ease-in-out;
+    translate: 0 0;
+	}
+}
+
+.add-to-cart-btn:hover {
+  background-color: #FF6A5E;
+	text-align:center;
+	span{
+ max-width: 100%;
+	opacity: 1;
+	translate: 0 0;
+		
+	}
+}
+
+.cancel-btn {
+  background-color: #ccc;
+  color: #333;
+}
+
+.cancel-btn:hover {
+  background-color: #bbb;
+}
+/********************************/
+#carrinhoPopover {
+  background: radial-gradient(circle, #f8f3fb 0%, #f0f4fb 50%, #fffaf1 100%);
+  width: calc(65vw - 1em);
+  height: calc(98vh - 1em);
+  border-radius: 16px;
+  user-select: none;
+  border: 0px solid #D455A6;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease-in-out;
+  display: flex;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+	transform-origin:calc(100vw - 1em) -1em;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  justify-content: flex-start;
+  z-index: 999;
+  padding: 0;
+  overflow-y: none;
+}
+
+#carrinhoPopover>h2, #finalPopover>h2{
+	  top: 0.2rem;
+	width: fit-content;
+	min-width:50%;
+    transform-origin: left top;
+    left: 25%;
+    justify-self: center;
+    place-content: center;
+    align-self: start;
+    position: relative;
+    
+    contain: size;
+    user-select: none;
+    font-size: 1.62em;
+    font-weight: bold;
+    white-space: nowrap;
+    color: #000;
+    background-color: red;
+    padding: 0;
+    text-decoration: none;
+    font-style: oblique;
+    border-radius: 5px;
+    z-index: 0;
+    opacity: 0.5;
+}
+
+#lista-carrinho {
+  width: 100%;
+  margin: 1.5em auto;
+  list-style: none;
+	display:flex;
+	flex-direction: column;
+	align-items: stretch;
+	justify-content: space-between;
+  flex-wrap: no-wrap;
+	overflow-y:auto;
+	overflow-x: none;
+	scrollbar-color: #FE3445 #ffffff;
+}
+
+#lista-carrinho li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color:#D455A699;
+	background: radial-gradient(circle, rgba(212, 85, 166, 0.12) 0%, rgba(87, 199, 133, 0.12) 50%, rgba(237, 221, 83, 0.12) 100%);
+  border: 1px solid #999;
+  border-radius: 8px;
+  margin:0 auto;
+  padding: 0.25em 0.2em 0.25em 0.75em;
+  box-shadow: 0 2px 6px rgba(212, 85, 166, 0.15);
+  transition: background 0.3s ease;
+	width:calc(100% - 0.5em);
+	max-height:70vh;
+	
+}
+#lista-carrinho li {margin-bottom: 0.5em;}
+#lista-carrinho li:hover {
+  background-color: #FF6A5E99;
+	border: 1px solid #FE344588;
+	transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
+    opacity: 1;
+	.cartImgThumb{
+		background-color:#fff;
+		border-color:#FE3445cc;
+	}
+	strong,div,span,small{
+		color:#0d0d0d;
+	}
+	strong:nth-child(even){
+		color:#080808;
+	}
+	.alignBtns button{
+		opacity:1;
+	}
+}
+
+.cartImgThumb {
+  width: clamp(32px, 8.8vh, 64px);
+  height: auto;
+  border-radius: 6px;
+	translate:-0.25em 0;
+  border: 2px solid #FE3445aa;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  margin-right: 0.75em;
+}
+#lista-carrinho li div{
+	display: grid;
+}
+
+#lista-carrinho li div:nth-child(1) {
+  display: flex;
+  flex-direction: row;
+	justify-content: flex-start;
+    flex: 1;
+    align-items: center;
+	width:calc(100% - 2vw);
+}
+
+#lista-carrinho li strong {
+  font-size: 1.22em;
+  color: #FE3445;
+  text-align: right;
+	padding-right:.5em;
+}
+
+#lista-carrinho li strong:nth-child(even){
+	color:#FE3445;margin-left:0.75em;
+	border-left:solid 2px #FE3445;
+	white-space: nowrap;
+	font-size:1.52em;
+}
+
+
+#lista-carrinho li small {
+  font-size: 1.08em;
+  color: #666;
+  text-align: left;
+  margin-top: 0.25em;
+	padding-left:0.5em;
+	min-width:4ch;
+	min-width: calc(99% - .5em);
+}
+
+#lista-carrinho li span {
+  font-size: 1.08em;
+	min-width:3ch;
+	max-width:10ch;
+	margin:0.5em auto;
+  color: #444;
+  text-align: right;
+  font-weight: 500;
+	translate: .75em 0;
+	
+}
+
+.alignBtns {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0.25em;
+  padding-left: 0;
+	translate: -0.25em 0;
+	
+}
+
+.alignBtns button {
+  background: transparent;
+  border: none;
+  font-size: 1.12em;
+  color: #FE3445;
+  cursor: pointer;
+	opacity:0;
+	align-self: center;
+  transition: color 0.2s ease,opacity .3s ease-in-out;
+	
+}
+
+.alignBtns button:hover {
+  color: #FE3445;
+}
+
+.purchaseDiv{
+	width:50%;
+	max-height:10vh;
+	display:flex;flex-direction:row;
+	justify-content: space-between;
+	bottom: 0;
+	margin-bottom: 0.55rem;
+	gap: 0;
+}
+
+.close-cart,
+.final-btn {
+ padding: 0.6rem;
+	margin:0 auto;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: bold;
+  cursor: pointer;
+  border: none;
+  transition: background 0.2s ease;
+	max-width:fit-content;
+	display:flex;
+	justify-content: center;
+  align-items: center;
+	z-index:999;
+}
+
+.final-btn {
+  background-color: #FE3445;
+	display:flex;
+	justify-content: center;
+    align-items: center;
+  color: white;
+	i{font-size:2em;}
+	span{
+		white-space: wrap;
+    max-width: 100%;
+    opacity: 0.8;
+		display:flex;
+    overflow: hidden;
+    transition: all 0.6s ease-in-out;
+    translate: 0 0;
+	}
+}
+
+.final-btn:hover {
+  background-color: #FF6A5E;
+	text-align:center;
+	span{
+ max-width: 100%;
+	opacity: 1;
+	translate: 0 0;
+		
+	}
+}
+
+.close-cart {
+  background-color: #ccc;
+  color: #333;
+}
+
+.close-cart:hover {
+  background-color: #bbb;
+}
+
+#finalPopover {
+background: #D455A6ff;
+background: radial-gradient(circle, rgba(212, 185, 226, 0.99) 0%, rgba(187, 199, 233, 0.99) 50%, rgba(237, 221, 183, 0.99) 100%);
+  width: calc(66vw - 1.5em);
+  height: calc(100vh - 1em);
+  border-radius: 12px;
+	user-select:none;
+  border: solid 0px #D455A6;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s;
+  display: flex;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform-origin: right top;
+   perspective-origin: right top;
+	transform: translate(-50%, -50%) scale(0);
+  flex-direction: column;
+	align-content:center;
+  align-items: stretch;
+  text-align: center;
+  justify-content: flex-start;
+  gap: 0;z-index: 999;
+	
+	padding: 1em;
+  
+  overflow-y: auto;
+	
+}
+#lista-final{
+position:absolute;
+  width:85%;
+	padding:0;
+	margin-left:50%;
+	translate:-50% 0;
+	margin-top:2.25em;
+	list-style-color:red;
+	background-color:#f6f79692;
+	list-style-position: inside;
+	list-style:inside;
+	
+	max-height:60vh;
+	height:-webkit-fill-available;
+	overflow-x:none;overflow-y:auto;
+	scrollbar-color: #FE3445 #f6f79692;
+}
+
+#lista-final:after{
+	content:'';
+	display:block;
+	width:calc(1ch + 2em);
+	backdrop-filter: brightness(1.15);
+	filter: invert(2%);
+	height:auto;
+	background-color:#8888883d;
+	position:relative;
+	top:2.25em;
+}
+
+.notaLi{
+	list-style-type: decimal;
+	text-align:justify;
+	text-align-last:justify;
+	font-family:monospace;
+	letter-spacing:calc(1ch - 0.55em);
+	font-size:1.1em;
+	 white-space: pre;
+	line-height:1.4em;
+	margin:0.25em 0 0 0;
+	border-top:0.25em solid #ddd;
+	transform:translateY(0.25em);
+	width:100%;
+	padding-right:1em;
+	padding-left:1em;
+}
+.notaLi:first-child{
+	margin-block-start: 0;
+	filter: invert(2%);
+	line-height:1.75em;
+	min-height:1.75em;
+	backdrop-filter: brightness(1.15);
+	background-color:#8888883d;
+	border:none;
+	    white-space: pre;
+    font-size: smaller;
+	padding-right:2.25em;
+	padding-left:2.25em;
+	list-style:none;
+}
+.notaLi:last-child{
+	border-bottom:0.25em solid #ddd;
+	
+}
+#giusleyqr{
+	width:calc(25vh - 1.5em);
+	height:calc(25vh - 1.5em);
+	height:auto;align-self:center;
+	bottom:0.5em;
+	left:auto;
+	position:absolute;
+	transform-origin:bottom;
+	transform:scale(1);
+	transition:transform 222ms ease-in-out;
+	background-color:white;
+	cursor:pointer;
+}
+
+#giusleyqr:hover{
+	transform:scale(1.12);
+}
+#blk{
+	background-color:transparent;
+	min-width:calc(25vh - 1.5em + 20%);
+	height:calc(25vh - 0.5em);
+	position:absolute;
+	bottom:0.25em;
+	right:1em;
+	translate:0 0;
+	transform-origin:bottom;
+	transform:scale(1);
+	text-align:left;
+}
+#blk>button{
+	background-color: #FE3445;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+	border-radius:8px 8px 8px 8px;
+	cursor:pointer;
+	padding:0.2em;
+	outside:none;
+	font-size:larger;
+	color:white;
+	min-height:calc(4vh + 2ch);
+	bottom:0;
+}
+#blk>button:hover{
+	background-color: #FF6A5E;
+}
+
+
+#goToTopBtn {
+  position: fixed;
+  bottom: calc(9vh - 1em);
+  right: 0.25em;
+  background-color: #FE3445;
+  color: white;
+  padding: 12px 18px;
+  font-size: 16px;
+  font-family: sans-serif;
+  border-radius: 10px;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  z-index: 1000;
+}
+
+#goToTopBtn.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+#goToTopBtn:hover {
+  background-color: #FF6A5E;
+}
+
+
+
+
+@media (max-width: 768px) {
+	#menuToggle{
+		display:block;
+		position:absolute;left:0;margin:0.25rem;
+	}
+	
+	nav {
+    display: none;
+    position: relative;
+    width: 100%;
+    background: #ffe0ef;
+    padding: 0;
+    z-index: 999;
+  }
+
+  nav.active {
+    display: flex;
+		width: 100vw;
+		height: -webkit-fill-available;
+		flex-direction: column;
+		align-content: center;
+		justify-content:flex-start;
+		align-items: center;
+		flex-wrap: wrap;
+		border-radius:0;
+		
+		top:9vh;
+		position:fixed;
+		
+		ul{padding-top:2em;}
+  }
+	nav>ul{
+		justify-content: flex-start;
+    align-items: center;
+    align-content: center;
+	}
+	
+	nav>ul>li{
+		align-content: center;
+    justify-content:center;
+		border-radius: 8pt;
+    flex-wrap: wrap;
+    flex-direction: column;
+		width:fit-content;
+	}
+	
+	.logo-part.small {
+			font-size: calc(6vh * 0.4 - .1vw);transform:none;
+	}
+	.logo-part.large {
+    font-size: calc(6.6vh * 0.65 - .1vw);
+	}
+	
+	.layout {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  main{
+    margin: 0 auto;
+   /* width: calc(100vw - 1em);*/
+  }
+	
+	main section{
+		margin-left: 0;
+		/*max-width:calc(100vw - 1em);*/
+		align-items: center;
+    justify-content: center;
+	}
+	section:nth-child(2){
+		border-radius:0 0 12px 12px;
+	}
+
+  aside {
+    margin-top: 0.5rem;
+		margin-left: 0;
+		height:fit-content;
+  }
+	
+	
+	#randomizedProducts{
+		gap:0.25rem;
+		height:fit-content;
+		min-height:auto;
+		max-height:fit-content;
+		flex-wrap:wrap;
+		align-items: center;
+    justify-content: center;
+		border-radius: 12px 12px 0 0;
+		margin: 0 auto;
+    width: calc(100vw - 1em);
+    
+		div:nth-child(5),div:nth-child(6),div:nth-child(7),div:nth-child(8){display:none!important}
+		
+	}
+	#randomizedProducts .product-card {
+    width:fit-content;
+		
+		max-width:calc(46% - 0.5rem);
+		
+		flex-wrap:wrap;
+		
+		
+  }
+	section .product-grid {
+		grid-template-columns: repeat(2, minmax(50%, 1fr));
+		
+		gap:0.25rem;
+	}
+	.product-card{width:100%;}
+	
+#randomizedProductsTitle {
+   left:0;translate:0 0;
+	font-size:0.87rem;
+	
+  }
+	
+	#itemPopover,#carrinhoPopover,#finalPopover{
+		width:calc(100vw - 1em);
+		height:calc(100vh - 1em);
+	}
+	#lista-final{width:calc(96% - 1em);left:0;}
+	#lista-final>li{
+		white-space: break-spaces;
+		font-size:.88em!important;
+		text-align-last:right;
+	}
+	.align-product{
+		flex-direction:column;
+		justify-content: center;
+    align-items: flex-start;
+    width: 100%;
+		padding-bottom: 10vh;
+	}
+	.product-image{
+		position:relative;
+		width: calc(75% - 3em);
+		translate: 0;
+		opacity:1;
+		z-index: -2;
+	}
+	.product-description {
+		top:0;
+		font-size:1em;
+		z-index: -1;
+	}
+	.price-row{
+		display:flex;
+		position:relative;
+		font-size:0.92em;
+		gap:1em;
+	}
+	.label{font-size:0.72em;}
+	
+	.add-to-cart-btn, .cancel-btn{
+		min-width:60%;
+		z-index: 99;
+		position-area: bottom;
+	}
+	.actions{
+		position:absolute;bottom:0;
+		display:fixed;
+		z-index:99;
+		position-area: bottom;
+	}
+	
+	.alignBtns button{
+		opacity:0.95;
+	}
+	
+	#lista-carrinho li strong {
+		font-size: 1.02em;
+		translate: -1em 0;
+	}
+	
+	#lista-carrinho li span {
+  font-size: 1.08em;
+		translate: -1em 0;
+	}
+	
+	#lista-carrinho li small {
+  font-size: 0.68em;
+		translate: -1em 0;
+	}
+	
+	
+}
+
+@media (max-width: 600px){
+	.logo{transform:translateX(0.75em)}
+	.cart-button{
+		transform:translateX(0.5em);
+		overflow:visible;
+		background-color:transparent;
+		padding:0;
+	}
+	.cart-button i{font-size:1.12rem;color:white}
+	.cart-label{display:none}
+	.logo-part.small {
+		font-size: calc(4vh * 0.4); transform:none!important;
+	}
+	.logo-part.small:nth-child(1){translate:0 1.6vh}
+	.logo-part.small:nth-child(3){translate:0 -1.2vh}
+	.logo-part.large {
+		font-size: calc(6vh * 0.6);
+	}
+	.search-wrapper{margin-left:1.25em;transform:translateX(0.75em)}
+	.layout{max-width:-webkit-fill-available}
+	section .product-grid {
+		grid-template-columns: repeat(1, minmax(100%, 1fr));
+		gap:0.25rem;
+	}
+	.product-card{
+		width:100%;
+		justify-content: space-evenly;
+		flex-direction: row;
+		flex-wrap: wrap;
+		
+		h2{max-inline-size: 18ch;}
+		img{width:32%}
+		p{max-inline-size: 42ch;}
+	}
+	footer{
+		font-size: 0.75rem;
+		padding:0.75rem 0;
+		width:100%;
+	}
+	#goToTopBtn {bottom: calc(9vh - 0.5em);}
+}
+</style>
+<body>
+    <!--<p>
+	<span class="sweet-treats">🧁🍭🍩🥧</span>
+</p>
+ status: incomplete! ( 95% 'm going to sleep)😴\o/
+-->
+<header>
+	<button id="menuToggle">☰</button>
+	<h1 class="logo">
+  <span class="logo-part small">The</span>
+  <span class="logo-part large">Candy</span>
+  <span class="logo-part small">Store</span>
+</h1>
+	<div class="search-wrapper">
+		<input type="search" id="searchInput" placeholder="Search Candy...">
+		<span style="cursor:pointer" class="search-icon"><i class="fa-solid fa-magnifying-glass"></i></span><div id="searchResults" class="results-list">
+	</div>
+		</div>
+	<button class="cart-button">
+  <i class="fa-solid fa-cart-shopping"></i>
+  <span class="cart-label">Cart</span>
+</button>
+</header>
+
+<div class="layout">
+	<nav>
+		<ul>
+			<li data-category="All Products" class="active"><a href="#">🤤 All Products</a></li>
+			<li data-category="cupcakes"><a href="#cupcakes">🧁 Cupcakes</a></li>
+			<li data-category="donuts"><a href="#donuts">🍩 Donuts</a></li>
+			<li data-category="cookies"><a href="#cookies">🍪 Cookies</a></li>
+			<li data-category="ice-creams"><a href="#ice-creams">🍦 Ice Creams</a></li>
+			<li data-category="cakes"><a href="#cakes">🍰 Cakes</a></li>
+			<li data-category="chocolates"><a href="#chocolates"> 🍫Chocolates</a></li>
+			<li data-category="lollipops"><a href="#lollipops">🍭 Lollipops</a></li>
+			<li data-category="candies"><a href="#candies">🍬 Candies</a></li>
+			
+		</ul>
+	</nav>
+
+	<main>
+		<aside>
+
+	<div id="randomizedProducts"><h2 id="randomizedProductsTitle">Best Sellers</h2></div>
+</aside>
+		
+		
+		
+		<section id="cupcakes" data-category="cupcakes"><h2>Cupcakes</h2></section>
+		<section id="donuts" data-category="donuts"><h2>Donuts</h2></section>
+		<section id="cookies" data-category="cookies"><h2>Cookies</h2></section>
+		<section id="ice-creams" data-category="ice-creams"><h2>Ice Creams</h2></section>
+		<section id="cakes" data-category="cakes"><h2>Cakes</h2></section>
+		<section id="chocolates" data-category="chocolates"><h2>Chocolates</h2></section>
+		<section id="lollipops" data-category="lollipops"><h2>Lollipops</h2></section>
+		<section id="candies" data-category="candies"><h2>Candies</h2></section>
+		
+	</main>
+</div>
+
+<footer>
+	Made with 🍬 and by Usama Aziz Lahore, Pakistan <i class="fa-solid fa-heart"> </i>
+</footer>
+<div id="overlayPopover"></div>
+<div popover="manual" id="itemPopover">
+  <button class="close-btn" id="closePopoverBtn" aria-label="Fechar popover">×</button>
+
+  <div class="product-section">
+    <h2 class="product-title">Red Velvet</h2>
+    <div class="product-meta">
+      <span class="product-id" title="Item Number">#</span>
+      <span class="product-type">cupcake</span>
+    </div>
+		<div class="align-price">		
+    <div class="price-row">
+      <span class="label">Price:</span>
+      <strong class="item-price">R$ 00,00</strong>
+    </div>
+
+    <div class="price-row">
+      <span class="label">Quantity:</span>
+      <div class="quantity-control">
+        <button class="qty-btn decrement" aria-label="Diminuir quantidade">−</button>
+        <input type="number" min="1" value="1" class="qty-input" id="qtyInput">
+        <button class="qty-btn increment" aria-label="Aumentar quantidade">+</button>
+      </div>
+    </div>
+
+    <div class="price-row">
+      <span class="label">Total:</span>
+      <strong class="item-price-total" id="totalPrice">R$ 00,00</strong>
+    </div>
+</div>
+<div class="align-product">
+    <img class="product-image" src="https://raw.githubusercontent.com/Giusley/candyShopStore/refs/heads/main/img/404.png?raw=true" alt="Imagem do produto">
+
+    <div class="product-description">
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum
+    </div>
+</div>
+
+    <div class="actions">
+      <button class="cancel-btn" onclick="document.getElementById('itemPopover').hidePopover()"><i class="fa-solid fa-xmark"></i> CANCEL</button>
+			<button class="add-to-cart-btn"><i class="fa-solid fa-cart-plus"></i><span> ADD TO CART</span></button>
+      
+    </div>
+  </div>
+	
+	
+</div>
+<div popover="manual" id="carrinhoPopover">
+<button class="close-btn" id="closePopover2Btn" aria-label="Fechar popover">×</button>	<h2><i class="fa-solid fa-cart-shopping"></i> Your cart</h2>
+  <ul id="lista-carrinho"></ul>
+	
+	<div class="purchaseDiv">
+		<button class="close-cart" aria-label="Fechar cart"><i class="fa-solid fa-xmark"></i> CANCEL</button>
+		<button id="btnPurchase" class="final-btn"><i class="fa-solid fa-check"></i><span> PURCHASE</span></button>
+	</div>
+</div>
+
+<div popover="manual" id="finalPopover">
+	<button class="close-btn" id="closePopover3Btn" aria-label="Fechar popover">×</button>	<h2><i class="fa-solid fa-thumbs-up"></i> Thankyou</h2>
+	<ol id="lista-final">
+		
+	</ol>
+	<img src="https://raw.githubusercontent.com/Giusley/candyShopStore/cb7b37de6eb167d06173dad5ecc5d6296889de57/img/qr.svg" alt="qr code" title="Buy Me a Coffee" id="giusleyqr" onclick="window.open(this.src, '_blank')">
+	<div id="blk">
+	<button title="receive on WhatsApp" id="wppBtn"><i class="fa-brands fa-whatsapp"></i>receive on WhatsApp</button>
+	</div>
+</div>
+
+<div id="goToTopBtn" title="Go to top"><i class="fa-solid fa-up-long"></i></div>
+</body>
+<script>
+    const myCandyShop = {
+  "cupcakes": [
+  {
+    "name": "Red Velvet",
+    "price": 12.34,
+    "imgUrl": "https://raw.githubusercontent.com/Giusley/candyShopStore/refs/heads/main/img/cupcake/Red-Velvet.png?raw=true",
+    "description": "Red velvet cake is a type of cake that is known for its distinctive red color, which is typically achieved using red food coloring, cocoa, and buttermilk, resulting in a rich and moist crumb with a mild chocolate flavor."
+  },
+  {
+    "name": "Chocolate with Ganache",
+    "price": 11.99,
+    "imgUrl": "https://raw.githubusercontent.com/Giusley/candyShopStore/refs/heads/main/img/cupcake/Chocolate-with-Ganache.png?raw=true",
+    "description": "A classic chocolate cupcake, intensely rich and moist, topped with a smooth, decadent chocolate ganache that melts in your mouth."
+  },
+  {
+    "name": "Vanilla with Buttercream",
+    "price": 10.50,
+    "imgUrl": "https://raw.githubusercontent.com/Giusley/candyShopStore/refs/heads/main/img/cupcake/Vanilla-with-Buttercream.png?raw=true",
+    "description": "A light and fluffy vanilla cupcake, perfectly balanced in sweetness, crowned with a creamy, velvety vanilla buttercream frosting."
+  },
+  {
+    "name": "Lemon with Meringue",
+    "price": 13.75,
+    "imgUrl": "https://raw.githubusercontent.com/Giusley/candyShopStore/refs/heads/main/img/cupcake/Lemon-with-Meringue.png?raw=true",
+    "description": "A zesty and refreshing lemon-flavored cupcake, filled with a tangy lemon curd, and generously topped with a light and airy toasted meringue."
+  },
+  {
+    "name": "Carrot with Cream Cheese",
+    "price": 12.80,
+    "imgUrl": "https://raw.githubusercontent.com/Giusley/candyShopStore/refs/heads/main/img/cupcake/Carrot-with-Cream-Cheese.png?raw=true",
+    "description": "A comforting and spiced carrot cupcake, made with fresh carrots and a hint of cinnamon, elegantly finished with a rich and tangy cream cheese frosting."
+  },
+  {
+    "name": "Strawberry with Whipped Cream",
+    "price": 11.25,
+    "imgUrl": "https://raw.githubusercontent.com/Giusley/candyShopStore/refs/heads/main/img/cupcake/Strawberry-with-Whipped-Cream.png?raw=true",
+    "description": "A delightful strawberry-flavored cupcake, bursting with real fruit pieces, and topped with a cloud of light and sweet whipped cream."
+  },
+  {
+    "name": "Dulce de Leche",
+    "price": 12.00,
+    "imgUrl": "https://raw.githubusercontent.com/Giusley/candyShopStore/refs/heads/main/img/cupcake/Dulce-de-Leche.png?raw=true",
+    "description": "A sweet and indulgent cupcake, infused with the rich caramel flavor of dulce de leche, and often filled or topped with more of this delightful treat."
+  },
+  {
+    "name": "Coffee with Chocolate",
+    "price": 13.50,
+    "imgUrl": "https://raw.githubusercontent.com/Giusley/candyShopStore/refs/heads/main/img/cupcake/Coffee-with-Chocolate.png?raw=true",
+    "description": "An aromatic cupcake combining the robust flavor of coffee with rich chocolate, creating a sophisticated and irresistible dessert."
+  },
+  {
+    "name": "Pineapple with Coconut",
+    "price": 11.60,
+    "imgUrl": "https://raw.githubusercontent.com/Giusley/candyShopStore/refs/heads/main/img/cupcake/Pineapple-with-Coconut.png?raw=true",
+    "description": "A tropical-inspired cupcake featuring the sweet and tangy taste of pineapple, complemented by the delicate, nutty flavor of coconut."
+  }
+],
+"donuts": [
+  {
+    "name": "Glazed Donut",
+    "price": 1.99,
+    "imgUrl": "https://raw.githubusercontent.com/Giusley/candyShopStore/refs/heads/main/img/donuts/Glazed-Donut.png?raw=true",
+    "description": "A classic yeast donut, light and airy, coated with a sweet, translucent sugar glaze. Simple, yet perfectly satisfying."
+  },
+  {
+    "name": "Chocolate Frosted Donut with Sprinkles",
+    "price": 2.29,
+    "imgUrl": "https://raw.githubusercontent.com/Giusley/candyShopStore/refs/heads/main/img/donuts/Chocolate-Frosted-Donut-with-Sprinkles.png?raw=true",
+    "description": "A fluffy donut topped with rich chocolate frosting and colorful sprinkles, a timeless favorite for all ages."
+  },
+  {
+    "name": "Jelly-Filled Donut (Raspberry)",
+    "price": 2.49,
+    "imgUrl": "https://raw.githubusercontent.com/Giusley/candyShopStore/refs/heads/main/img/donuts/Jelly-Filled-Donut-(Raspberry).png?raw=true",
+    "description": "A soft, spherical donut generously filled with sweet and tangy raspberry jelly, often dusted with powdered sugar."
+  },
+  {
+    "name": "Boston Cream Donut",
+    "price": 2.79,
+    "imgUrl": "https://raw.githubusercontent.com/Giusley/candyShopStore/refs/heads/main/img/donuts/Boston-Cream-Donut.png?raw=true",
+    "description": "Inspired by the Boston cream pie, this donut features a fluffy dough filled with creamy vanilla custard and topped with a smooth chocolate glaze."
+  },
+  {
+    "name": "Powdered Sugar Donut",
+    "price": 1.79,
+    "imgUrl": "https://raw.githubusercontent.com/Giusley/candyShopStore/refs/heads/main/img/donuts/Powdered-Sugar-Donut.png?raw=true",
+    "description": "A simple cake or yeast donut heavily coated in fine, sweet powdered sugar, offering a delicate sweetness with every bite."
+  },
+  {
+    "name": "Maple Bar",
+    "price": 2.59,
+    "imgUrl": "https://raw.githubusercontent.com/Giusley/candyShopStore/refs/heads/main/img/donuts/Maple-Bar.png?raw=true",
+    "description": "A soft, rectangular raised donut generously topped with a rich, sticky maple-flavored glaze, offering a comforting sweetness that's perfect for breakfast or an afternoon indulgence."
+  },
+  {
+    "name": "Apple Fritter",
+    "price": 3.29,
+    "imgUrl": "https://raw.githubusercontent.com/Giusley/candyShopStore/refs/heads/main/img/donuts/Apple-Fritter.png?raw=true",
+    "description": "A rustic and hearty donut made with chunks of spiced apple mixed into a rich dough, deep-fried to a golden crisp and often glazed."
+  },
+  {
+    "name": "Cruller",
+    "price": 2.39,
+    "imgUrl": "https://raw.githubusercontent.com/Giusley/candyShopStore/refs/heads/main/img/donuts/Cruller.png?raw=true",
+    "description": "A light and airy donut made from choux pastry, piped into a twisted or ridged shape and often covered with a simple glaze, known for its delicate texture."
+  },
+  {
+    "name": "Old Fashioned Donut",
+    "price": 2.19,
+    "imgUrl": "https://raw.githubusercontent.com/Giusley/candyShopStore/refs/heads/main/img/donuts/Old-Fashioned-Donut.png?raw=true",
+    "description": "A dense, cake-style donut with a distinctive cracked surface, offering a slightly crunchy exterior and a moist, tender interior, typically plain or with a light glaze."
+  }
+],
+"cookies": [
+  {
+    "name": "Chocolate Chip Cookie",
+    "price": 2.50,
+    "imgUrl": "https://raw.githubusercontent.com/Giusley/candyShopStore/refs/heads/main/img/cookies/Chocolate-Chip-Cookie.png?raw=true",
+    "description": "The quintessential cookie, featuring a chewy center, slightly crisp edges, and abundant melted chocolate chips throughout. A timeless classic."
+  },
+  {
+    "name": "Oatmeal Raisin Cookie",
+    "price": 2.25,
+    "imgUrl": "https://raw.githubusercontent.com/Giusley/candyShopStore/refs/heads/main/img/cookies/Oatmeal-Raisin-Cookie.png?raw=true",
+    "description": "A wholesome and comforting cookie made with rolled oats and plump, sweet raisins, often spiced with cinnamon. Chewy and satisfying."
+  },
+  {
+    "name": "Peanut Butter Cookie",
+    "price": 2.30,
+    "imgUrl": "https://raw.githubusercontent.com/Giusley/candyShopStore/refs/heads/main/img/cookies/Peanut-Butter-Cookie.png?raw=true",
+    "description": "Rich and nutty, this cookie is characterized by its prominent peanut butter flavor and distinctive criss-cross fork marks. Soft and dense."
+  },
+  {
+    "name": "Sugar Cookie",
+    "price": 2.00,
+    "imgUrl": "https://raw.githubusercontent.com/Giusley/candyShopStore/refs/heads/main/img/cookies/Sugar-Cookie.png?raw=true",
+    "description": "A simple yet versatile cookie, made with classic ingredients like butter, sugar, flour, and vanilla. Slightly crisp on the outside and tender within, often adorned with colorful icing or sprinkles."
+  },
+  {
+    "name": "Macaron (Assorted Flavors)",
+    "price": 3.00,
+    "imgUrl": "https://raw.githubusercontent.com/Giusley/candyShopStore/refs/heads/main/img/cookies/Macaron-(Assorted-Flavors).png?raw=true",
+    "description": "A delicate French meringue-based cookie with a crisp shell and a soft, chewy interior, sandwiched with various fillings like ganache, buttercream, or fruit jam. Available in a wide array of flavors and vibrant colors."
+  },
+  {
+    "name": "Snickerdoodle",
+    "price": 2.15,
+    "imgUrl": "https://raw.githubusercontent.com/Giusley/candyShopStore/refs/heads/main/img/cookies/Snickerdoodle.png?raw=true",
+    "description": "A soft and chewy cookie rolled in a generous coating of cinnamon sugar. Known for its slightly tangy flavor due to cream of tartar."
+  },
+  {
+    "name": "Gingerbread Cookie",
+    "price": 2.40,
+    "imgUrl": "https://raw.githubusercontent.com/Giusley/candyShopStore/refs/heads/main/img/cookies/Gingerbread-Cookie.png?raw=true",
+    "description": "A warmly spiced cookie, traditionally cut into festive shapes. Made with ginger, cinnamon, cloves, and molasses, it offers a rich aroma and a pleasantly chewy texture."
+  },
+  {
+    "name": "Shortbread Cookie",
+    "price": 2.60,
+    "imgUrl": "https://raw.githubusercontent.com/Giusley/candyShopStore/refs/heads/main/img/cookies/Shortbread-Cookie.png?raw=true",
+    "description": "A classic Scottish biscuit known for its rich, buttery flavor and crumbly, melt-in-your-mouth texture. Simple ingredients yield a delightful treat."
+  },
+  {
+    "name": "White Chocolate Macadamia Nut Cookie",
+    "price": 2.75,
+    "imgUrl": "https://raw.githubusercontent.com/Giusley/candyShopStore/refs/heads/main/img/cookies/White-Chocolate-Macadamia-Nut-Cookie.png?raw=true",
+    "description": "A luxurious cookie combining the sweetness of white chocolate chunks with the buttery crunch of macadamia nuts, creating a wonderfully chewy and rich experience."
+  }
+],"ice-creams": [
+  {
+    "name": "Vanilla Bean",
+    "price": 4.50,
+    "imgUrl": "https://raw.githubusercontent.com/Giusley/candyShopStore/refs/heads/main/img/ice-creams/Vanilla-Bean.png?raw=true",
+    "description": "A timeless classic, featuring the pure, sweet essence of real vanilla beans, creating a rich and creamy base perfect on its own or with any topping."
+  },
+  {
+    "name": "Chocolate",
+    "price": 4.75,
+    "imgUrl": "https://raw.githubusercontent.com/Giusley/candyShopStore/refs/heads/main/img/ice-creams/Chocolate.png?raw=true",
+    "description": "Deep, dark, and intensely satisfying. This rich chocolate ice cream is a staple for a reason, offering a smooth and decadent experience."
+  },
+  {
+    "name": "Strawberry",
+    "price": 4.60,
+    "imgUrl": "https://raw.githubusercontent.com/Giusley/candyShopStore/refs/heads/main/img/ice-creams/Strawberry.png?raw=true",
+    "description": "Sweet and refreshing, made with real strawberries for a bright, fruity flavor and often containing small pieces of the fruit for added texture."
+  },
+  {
+    "name": "Mint Chocolate Chip",
+    "price": 5.00,
+    "imgUrl": "https://raw.githubusercontent.com/Giusley/candyShopStore/refs/heads/main/img/ice-creams/Mint-Chocolate-Chip.png?raw=true",
+    "description": "A cool and invigorating mint-flavored ice cream speckled with rich, dark chocolate chips or chunks, offering a delightful contrast of flavors and textures."
+  },
+  {
+    "name": "Cookies 'n' Cream",
+    "price": 5.25,
+    "imgUrl": "https://raw.githubusercontent.com/Giusley/candyShopStore/refs/heads/main/img/ice-creams/Cookies-'n'-Cream.png?raw=true",
+    "description": "A creamy vanilla-flavored ice cream generously mixed with crumbled chocolate sandwich cookies, providing a perfect blend of creamy and crunchy."
+  },
+  {
+    "name": "Butter Pecan",
+    "price": 5.10,
+    "imgUrl": "https://raw.githubusercontent.com/Giusley/candyShopStore/refs/heads/main/img/ice-creams/Butter-Pecan.png?raw=true",
+    "description": "A rich, buttery ice cream base filled with roasted, salted pecan pieces, delivering a delightful nutty crunch and savory-sweet balance."
+  },
+  {
+    "name": "Coffee",
+    "price": 4.90,
+    "imgUrl": "https://raw.githubusercontent.com/Giusley/candyShopStore/refs/heads/main/img/ice-creams/Coffee.png?raw=true",
+    "description": "A bold and aromatic ice cream, capturing the rich flavor of freshly brewed coffee, perfect for coffee lovers."
+  },
+  {
+    "name": "Pistachio",
+    "price": 5.50,
+    "imgUrl": "https://raw.githubusercontent.com/Giusley/candyShopStore/refs/heads/main/img/ice-creams/Pistachio.png?raw=true",
+    "description": "A subtly sweet and nutty ice cream, often with a distinctive green hue and bits of real pistachios, offering a unique and sophisticated flavor."
+  },
+  {
+    "name": "Chocolate Chip Cookie Dough",
+    "price": 5.35,
+    "imgUrl": "https://raw.githubusercontent.com/Giusley/candyShopStore/refs/heads/main/img/ice-creams/Chocolate-Chip-Cookie-Dough.png?raw=true",
+    "description": "A creamy vanilla or brown sugar ice cream packed with chunks of unbaked chocolate chip cookie dough, often accompanied by chocolate chips, for a delightful blend of textures and flavors."
+  }
+],"cakes": [
+  {
+    "name": "Chocolate Fudge Cake",
+    "price": 35.00,
+    "imgUrl": "https://raw.githubusercontent.com/Giusley/candyShopStore/refs/heads/main/img/cakes/Chocolate-Fudge-Cake.png?raw=true",
+    "description": "A supremely moist and rich chocolate cake, often layered with a decadent chocolate fudge frosting, providing an intense cocoa experience."
+  },
+  {
+    "name": "Vanilla Bean Cake",
+    "price": 32.50,
+    "imgUrl": "https://raw.githubusercontent.com/Giusley/candyShopStore/refs/heads/main/img/cakes/Vanilla-Bean-Cake.png?raw=true",
+    "description": "A classic and elegant cake featuring the delicate and aromatic flavor of real vanilla beans, offering a light, tender crumb and often paired with vanilla buttercream."
+  },
+  {
+    "name": "Red Velvet Cake",
+    "price": 38.00,
+    "imgUrl": "https://raw.githubusercontent.com/Giusley/candyShopStore/refs/heads/main/img/cakes/Red-Velvet-Cake.png?raw=true",
+    "description": "Known for its striking reddish-brown hue, subtle cocoa flavor, and characteristic tang from buttermilk, typically frosted with a rich cream cheese frosting."
+  },
+  {
+    "name": "Carrot Cake",
+    "price": 36.50,
+    "imgUrl": "https://raw.githubusercontent.com/Giusley/candyShopStore/refs/heads/main/img/cakes/Carrot-Cake.png?raw=true",
+    "description": "A wonderfully moist and spiced cake loaded with grated carrots, nuts—typically walnuts or pecans—and occasionally raisins, generously topped with a tangy cream cheese frosting."
+  },
+  {
+    "name": "Cheesecake (New York Style)",
+    "price": 40.00,
+    "imgUrl": "https://raw.githubusercontent.com/Giusley/candyShopStore/refs/heads/main/img/cakes/Cheesecake-(New-York-Style).png?raw=true",
+    "description": "A dense, rich, and creamy cheesecake with a slightly tangy flavor, typically baked on a graham cracker crust and often served plain or with fruit toppings."
+  },
+  {
+    "name": "Lemon Cake",
+    "price": 34.00,
+    "imgUrl": "https://raw.githubusercontent.com/Giusley/candyShopStore/refs/heads/main/img/cakes/Lemon-Cake.png?raw=true",
+    "description": "A bright and refreshing cake infused with zesty lemon flavor, often layered with lemon curd or lemon-flavored frosting, delivering a bright citrusy tang."
+  },
+  {
+    "name": "Black Forest Cake",
+    "price": 42.00,
+    "imgUrl": "https://raw.githubusercontent.com/Giusley/candyShopStore/refs/heads/main/img/cakes/Black-Forest-Cake.png?raw=true",
+    "description": "A traditional German dessert featuring layers of chocolate sponge cake, whipped cream, kirsch-soaked cherries, and chocolate shavings."
+  },
+  {
+    "name": "Strawberry Shortcake",
+    "price": 37.00,
+    "imgUrl": "https://raw.githubusercontent.com/Giusley/candyShopStore/refs/heads/main/img/cakes/Strawberry-Shortcake.png?raw=true",
+    "description": "A light and fresh dessert made with tender shortcake biscuits or sponge cake, fresh sliced strawberries, and plenty of whipped cream."
+  },
+  {
+    "name": "Funfetti (Confetti) Cake",
+    "price": 33.00,
+    "imgUrl": "https://raw.githubusercontent.com/Giusley/candyShopStore/refs/heads/main/img/cakes/Funfetti-(Confetti)-Cake.png?raw=true",
+    "description": "A celebratory vanilla-flavored cake baked with colorful sprinkles mixed directly into the batter, giving it a festive appearance and a fun texture, often topped with vanilla frosting and more sprinkles."
+  }
+],
+"chocolates": [
+  {
+    "name": "Dark Chocolate (70% Cacao)",
+    "price": 6.50,
+    "imgUrl": "https://raw.githubusercontent.com/Giusley/candyShopStore/refs/heads/main/img/chocolates/Dark-Chocolate-(70%25-Cacao).png?raw=true",
+    "description": "A rich and intense dark chocolate bar with a high cacao content, offering complex bitter notes and a smooth finish. Ideal for true chocolate connoisseurs."
+  },
+  {
+    "name": "Milk Chocolate",
+    "price": 5.00,
+    "imgUrl": "https://raw.githubusercontent.com/Giusley/candyShopStore/refs/heads/main/img/chocolates/Milk-Chocolate.png?raw=true",
+    "description": "The universally beloved classic, featuring a creamy texture and sweet, milky flavor. It's a comforting and familiar treat for all ages."
+  },
+  {
+    "name": "White Chocolate",
+    "price": 5.25,
+    "imgUrl": "https://raw.githubusercontent.com/Giusley/candyShopStore/refs/heads/main/img/chocolates/White-Chocolate.png?raw=true",
+    "description": "Made from cocoa butter, milk solids, and sugar, this sweet and creamy confection has a smooth texture and a distinct vanilla flavor, without any cocoa solids."
+  },
+  {
+    "name": "Ruby Chocolate",
+    "price": 8.00,
+    "imgUrl": "https://raw.githubusercontent.com/Giusley/candyShopStore/refs/heads/main/img/chocolates/Ruby-Chocolate.png?raw=true",
+    "description": "A naturally pink chocolate derived from ruby cocoa beans, offering a unique fruity and slightly tart flavor without any added berries or colorants. Visually stunning and delicious."
+  },
+  {
+    "name": "Semi-Sweet Chocolate Bar",
+    "price": 5.75,
+    "imgUrl": "https://raw.githubusercontent.com/Giusley/candyShopStore/refs/heads/main/img/chocolates/Semi-Sweet-Chocolate-Bar.png?raw=true",
+    "description": "A versatile chocolate with balanced sweetness and a pronounced cocoa flavor, perfect for both baking and casual snacking."
+  },
+  {
+    "name": "Milk Chocolate with Hazelnuts",
+    "price": 6.25,
+    "imgUrl": "https://raw.githubusercontent.com/Giusley/candyShopStore/refs/heads/main/img/chocolates/Milk-Chocolate-with-Hazelnuts.png?raw=true",
+    "description": "Creamy milk chocolate generously studded with crunchy, roasted hazelnuts, providing a delightful textural contrast and nutty aroma."
+  },
+  {
+    "name": "Dark Chocolate with Sea Salt",
+    "price": 6.75,
+    "imgUrl": "https://raw.githubusercontent.com/Giusley/candyShopStore/refs/heads/main/img/chocolates/Dark-Chocolate-with-Sea-Salt.png?raw=true",
+    "description": "The perfect balance of bitter and sweet, this dark chocolate is enhanced with flakes of sea salt, which intensify the chocolate's flavor and add a pleasant savory note."
+  },
+  {
+    "name": "Assorted Chocolate Pralines",
+    "price": 10.00,
+    "imgUrl": "https://raw.githubusercontent.com/Giusley/candyShopStore/refs/heads/main/img/chocolates/Assorted-Chocolate-Pralines.png?raw=true",
+    "description": "A collection of exquisite bite-sized chocolates with various fillings such as ganache, caramel, nuts, and fruit purees, each offering a unique flavor experience."
+  },
+  {
+    "name": "Chocolate Truffles (Classic Dark)",
+    "price": 9.50,
+    "imgUrl": "https://raw.githubusercontent.com/Giusley/candyShopStore/refs/heads/main/img/chocolates/Chocolate-Truffles-(Classic-Dark).png?raw=true",
+    "description": "Decadent, rich, and intensely chocolaty, these small, round confections typically feature a smooth ganache center coated in cocoa powder, chopped nuts, or chocolate shavings."
+  },
+  {
+    "name": "Hershey's Kisses",
+    "price": 4.00,
+		"imgUrl":"https://github.com/Giusley/candyShopStore/blob/main/img/chocolates/Hershey's-Kisses.png?raw=true",
+    "description": "Small, teardrop-shaped pieces of milk chocolate, iconic for their teardrop shape and signature paper plume extending from the top."
+  },
+  {
+    "name": "Reese's Peanut Butter Cups",
+    "price": 3.80,
+		"imgUrl":"https://github.com/Giusley/candyShopStore/blob/main/img/candies/Reese's-Peanut-Butter-Cups.png?raw=true",
+    "description": "A classic combination of rich milk chocolate and creamy, slightly salty peanut butter, molded into a distinct cup shape."
+  }
+],
+"lollipops": [
+  {
+    "name": "Classic Hard Candy Lollipop",
+    "price": 1.50,
+    "imgUrl": "https://raw.githubusercontent.com/Giusley/candyShopStore/refs/heads/main/img/lollipops/Classic-Hard-Candy-Lollipop.png?raw=true",
+    "description": "The quintessential lollipop, a solid piece of hard candy in various fruit flavors, firmly attached to a stick for long-lasting enjoyment."
+  },
+  {
+    "name": "Swirl Lollipop (Large)",
+    "price": 3.75,
+    "imgUrl": "https://raw.githubusercontent.com/Giusley/candyShopStore/refs/heads/main/img/lollipops/Swirl-Lollipop-(Large).png?raw=true",
+    "description": "A visually striking large lollipop with vibrant concentric swirls of various colors and flavors. A grand nostalgic treat, reminiscent of the classic 'Chaves' show."
+  },
+  {
+    "name": "Gourmet Lollipop with Inclusions",
+    "price": 2.80,
+    "imgUrl": "https://raw.githubusercontent.com/Giusley/candyShopStore/refs/heads/main/img/lollipops/Gourmet-Lollipop-with-Inclusions.png?raw=true",
+    "description": "A refined lollipop experience featuring premium flavors and delightful inclusions such as edible glitter, dried fruit pieces, or floral essences embedded in the candy."
+  },
+  {
+    "name": "Bubble Gum Center Lollipop",
+    "price": 1.75,
+    "imgUrl": "https://raw.githubusercontent.com/Giusley/candyShopStore/refs/heads/main/img/lollipops/Bubble-Gum-Center-Lollipop.png?raw=true",
+    "description": "A dual-treat lollipop that starts with a hard candy shell, eventually revealing a chewy bubble gum center for extended enjoyment."
+  },
+  {
+    "name": "Sour Lollipop",
+    "price": 1.60,
+    "imgUrl": "https://raw.githubusercontent.com/Giusley/candyShopStore/refs/heads/main/img/lollipops/Sour-Lollipop.png?raw=true",
+    "description": "Designed for those who love a pucker, this lollipop offers an intense sour coating that slowly fades to a sweet fruity candy underneath."
+  },
+  {
+    "name": "Novelty Shaped Lollipop",
+    "price": 2.00,
+    "imgUrl": "https://raw.githubusercontent.com/Giusley/candyShopStore/refs/heads/main/img/lollipops/Novelty-Shaped-Lollipop.png?raw=true",
+    "description": "Lollipops molded into fun and creative shapes like animals, hearts, stars, or popular characters, adding a playful element to the sweet treat."
+  },
+  {
+    "name": "Creamy Swirl Lollipop",
+    "price": 2.20,
+    "imgUrl": "https://raw.githubusercontent.com/Giusley/candyShopStore/refs/heads/main/img/lollipops/Creamy-Swirl-Lollipop.png?raw=true",
+    "description": "A lollipop that combines the classic hard candy with creamy, milky swirls, often mimicking flavors like strawberries and cream or peaches and cream."
+  },
+  {
+    "name": "Tootsie Pop (Chocolate Chew Center)",
+    "price": 1.80,
+    "imgUrl": "https://raw.githubusercontent.com/Giusley/candyShopStore/refs/heads/main/img/lollipops/Tootsie-Pop-(Chocolate-Chew-Center).png?raw=true",
+    "description": "A classic lollipop with a hard candy shell (in flavors like cherry, orange, or raspberry) that conceals a chewy, chocolaty Tootsie Roll center."
+  },
+  {
+    "name": "Ring Pop",
+    "price": 2.10,
+    "imgUrl": "https://raw.githubusercontent.com/Giusley/candyShopStore/refs/heads/main/img/lollipops/Ring-Pop.png?raw=true",
+    "description": "A unique, wearable candy ring featuring a large, colorful, faceted hard candy gem, allowing for hands-free enjoyment."
+  }
+],"candies": [
+  {
+    "name": "Gummy Bears",
+    "price": 3.00,
+		"imgUrl":"https://github.com/Giusley/candyShopStore/blob/main/img/candies/Gummy-Bears.png?raw=true",
+    "description": "Small, fruit-flavored gelatin candies shaped like bears, known for their chewy texture and variety of vibrant colors and tastes."
+  },
+  {
+    "name": "Skittles",
+    "price": 2.50,
+		"imgUrl":"https://github.com/Giusley/candyShopStore/blob/main/img/candies/Skittles.png?raw=true",
+    "description": "Bite-sized, chewy candies with a crisp sugar shell, each representing a different fruit flavor. Taste the rainbow!"
+  },
+  {
+    "name": "M&M's (Milk Chocolate)",
+    "price": 3.20,
+		"imgUrl":"https://github.com/Giusley/candyShopStore/blob/main/img/candies/M&M's-(Milk-Chocolate).png?raw=true",
+    "description": "Colorful button-shaped candies with a hard candy shell surrounding a rich milk chocolate center. Famously melt in your mouth, not in your hand."
+  },
+  {
+    "name": "Starburst",
+    "price": 2.75,
+		"imgUrl":"https://github.com/Giusley/candyShopStore/blob/main/img/candies/Starburst.png?raw=true",
+    "description": "Individually wrapped, chewy fruit-flavored candies known for their intense and juicy taste, typically wrapped in colorful square pieces."
+  },
+  {
+    "name": "Sour Patch Kids",
+    "price": 2.80,
+		"imgUrl":"https://github.com/Giusley/candyShopStore/blob/main/img/candies/Sour-Patch-Kids.png?raw=true",
+    "description": "Sour then sweet! These soft and chewy candies are coated with sour sugar, followed by a burst of fruity sweetness."
+  },
+  {
+    "name": "Jelly Beans",
+    "price": 3.50,
+		"imgUrl":"https://github.com/Giusley/candyShopStore/blob/main/img/candies/Jelly-Beans.png?raw=true",
+    "description": "Small, bean-shaped sugar candies with a soft shell and a chewy interior, available in an incredibly wide array of distinct and often unusual flavors."
+  },
+  {
+    "name": "Tootsie Rolls",
+    "price": 2.00,
+		"imgUrl":"https://github.com/Giusley/candyShopStore/blob/main/img/candies/Tootsie-Rolls.png?raw=true",
+    "description": "A chewy, chocolate-flavored candy with a unique, taffy-like texture, offering a long-lasting mild cocoa taste."
+  }
+]};
+const liData = document.querySelectorAll("li[data-category]");
+const mainSect = document.querySelectorAll("section[data-category]");
+const aside = document.getElementById("randomizedProducts");
+const overlayPopover = document.querySelector('#overlayPopover');
+
+const cartBtn = document.querySelector('.cart-button');
+
+const popProductTitle = document.querySelector('.product-title');
+const popProductId = document.querySelector('.product-id');
+const popProductType = document.querySelector('.product-Type');
+const popProductDesc = document.querySelector('.product-description');
+const popProductImage = document.querySelector('.product-image');
+const popProductPrice = document.querySelector('.item-price');
+const popProductTotalPrice = document.querySelector('.item-price-total');
+
+const popover = document.querySelector('#itemPopover');
+const popover2 = document.querySelector('#carrinhoPopover');
+const popover3 = document.querySelector('#finalPopover');
+const closeBtn = document.getElementById('#closePopoverBtn');
+const closeBtn2 = document.getElementById('#closePopover2Btn');
+const closeBtn3 = document.getElementById('#closePopover3Btn');
+const wppBtn = document.getElementById('#wppBtn');
+
+const goToTopBtn = document.getElementById('goToTopBtn');
+var categoria;
+let globalCounter = 1;
+
+Array.from(mainSect).forEach((elm, indice) => {
+  const categoria = elm.dataset.category;
+  const produtos = myCandyShop[categoria];
+
+  if (produtos && produtos.length) {
+    const gridWrapper = document.createElement("div");
+    gridWrapper.classList.add("product-grid");
+
+    produtos.forEach((item, itemIndex) => {
+      const card = createProductCard(item, categoria, globalCounter);
+      
+			card.addEventListener('click',(e)=>{
+				let target = e.target;
+				
+				if(target.parentElement.lastElementChild.tagName === 'BUTTON' && target.parentElement.lastElementChild.tagName != 'DIV'){
+					target.parentElement.lastElementChild.click();
+				}
+				if(target.classList.contains('product-card')){
+					target.lastElementChild.click();
+				}
+			});
+			
+			gridWrapper.appendChild(card);
+      globalCounter++;
+    });
+
+    elm.appendChild(gridWrapper);
+  }
+
+  elm.style.display = 'flex';
+
+  requestAnimationFrame(() => {
+    document.querySelectorAll('body')[0].firstElementChild.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  });
+	
+	
+});
+
+var idCounter = 0;
+const todosOsProdutos = [];
+let globalIndex = 1;
+
+for (const categoria in myCandyShop) {
+  myCandyShop[categoria].forEach((produto, indexLocal) => {
+    todosOsProdutos.push({
+      ...produto,
+      category: categoria,
+      localIndex: indexLocal,
+      globalIndex: globalIndex++
+    });
+  });
+}
+
+
+function createProductCard(item,categoria,numberId) {
+  idCounter++;
+	const card = document.createElement("div");
+	card.dataset.numberid = String(numberId).padStart(3, '0');
+	var itm = item;
+
+  const priceFormatted = item.price.toLocaleString('pt-BR', {
+    style: 'currency',
+    currency: 'BRL'
+  });
+	
+	let imageCategory = categoria;
+  let imageFile = item.imgUrl;
+
+  card.className = "product-card";
+  card.innerHTML = `
+    <h2>${item.name}</h2>
+    <img title="${item.name}" class="cardImg" src="${imageFile}" alt="${item.name}" onerror="this.src='https://github.com/Giusley/candyShopStore/blob/main/img/404.png?raw=true'">
+    <p>${item.description}</p>
+    <strong>${priceFormatted}</strong>
+    <button onclick="openPopover('${item.name.replace(/'/g, "\\'")}', '${imageFile.replace(/'/g, "\\'")}', '${item.description.replace(/'/g, "\\'")}', ${item.price}, '${categoria.replace(/'/g, "\\'")}','${numberId}' )" data-name="${item.name}" data-image="${imageFile}" data-description="${item.description}" data-price="${item.price}" data-category="${categoria.replace(/'/g, "\\'")}" data-numberid="${numberId}">
+<i class="fa-solid fa-bag-shopping"></i> comprar</button>
+  `;
+	
+	
+	
+
+  return card;
+}
+
+// Lógica do clique
+liData.forEach((liItem) => {
+  liItem.addEventListener("click", (evt) => {
+    // Garantir que estamos pegando o <li> mesmo que clique no <a>
+    const clickedLi = evt.currentTarget;
+    //const categoria = clickedLi.dataset.category;
+
+    // Remover classe 'active' de todos os <li>
+    liData.forEach(li => li.classList.remove('active'));
+    clickedLi.classList.add('active');
+
+    if (clickedLi.dataset.category === "All Products") {
+      // Mostrar todas as sections
+      mainSect.forEach((section,indx) => {
+        section.style.display = "flex";
+				indx === 0 && window.innerWidth <= 768 ? section.style.borderRadius = "0 0 12px 12px" : section.style.borderRadius = "12px 12px 12px 12px";
+				
+			});
+			
+			requestAnimationFrame(() => {
+    document.querySelectorAll('section')[0].scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  });
+			
+    } else {
+      mainSect.forEach((section,index) => {
+        section.style.display = "none";
+				section.style.borderRadius = "12px 12px 12px 12px";
+      });
+
+			const sectionToShow = document.querySelector(`section[data-category="${clickedLi.dataset.category}"]`);
+			if (sectionToShow) {
+				sectionToShow.style.display = "flex";
+				window.innerWidth <= 768 ? sectionToShow.style.borderRadius = "0 0 12px 12px" : sectionToShow.style.borderRadius = "12px 12px 12px 12px";
+				requestAnimationFrame(() => {
+					sectionToShow.scrollIntoView({
+						behavior: "smooth",
+						block: "start",
+					});
+				});
+			};
+    };
+		document.querySelector("nav").classList.toggle("active");
+  });
+});
+
+document.querySelector('.logo').addEventListener('click', ()=>{goToTopBtn.click()});
+
+window.addEventListener('DOMContentLoaded', () => {
+  var popover = document.getElementById('itemPopover');
+	var popover2 = document.getElementById('carrinhoPopover');
+	var popover3 = document.getElementById('finalPopover');
+	
+  if (popover.matches(':popover-open')) {
+    popover.hidePopover();
+		
+  }
+	
+	if(popover2.matches(':popover-open'))popover2.hidePopover();
+	
+	if(popover3.matches(':popover-open'))popover3.hidePopover();
+	
+});
+function openPopover(iname, iimg, idesc, iprice, icategory, iindex) {
+  popover.dataset.unitPrice = iprice;
+  popover.dataset.numberid = iindex;
+  document.querySelector('#qtyInput').value = 1;
+
+  overlayPopover.style.display = 'block';
+  overlayPopover.setAttribute('style', 'width:100vw;height:100vh;display:block;filter: drop-shadow(2px 4px 6px black);');
+  document.body.style.overflow = 'hidden';
+  popover.style.transform = 'translate(-50%, -50%) scale(1)';
+  popover.showPopover();
+
+  document.querySelector('.product-title').textContent = iname;
+  document.querySelector('.product-type').textContent = icategory;
+  document.querySelector('.product-image').src = iimg;
+  document.querySelector('.product-description').textContent = idesc;
+
+
+  // Exibir ID no formato #001
+  let formattedId = `#0${String(iindex).padStart(2, '0')}`;
+document.querySelector('.product-id').innerHTML = formattedId;
+  
+
+  showPriceStats();
+	if (document.querySelector('.item-price').textContent.startsWith("R$ ")) {
+		
+		//console.log("É um preço válido");
+	}
+	document.querySelector('.item-price').textContent = `R$ ${iprice.toFixed(2).replace('.', ',')}`;
+}
+
+
+function showPriceStats() {
+  
+	
+	
+	const unitPrice = parseFloat(popover.dataset.unitPrice);
+	const qtyInput = document.querySelector('#qtyInput');
+  const totalPriceElement = document.querySelector('#totalPrice');
+  const quantity = parseInt(qtyInput.value, 10);
+
+  const total = unitPrice * quantity;
+  const formattedTotal = `R$ ${total.toFixed(2).replace('.', ',')}`;
+
+  totalPriceElement.textContent = formattedTotal;
+	
+	
+}
+
+function getUnitPrice() {
+  const priceText = document.querySelector('.item-price').textContent;
+  return parseFloat(priceText.replace('R$', '').replace(',', '.').trim());
+}
+
+// Evento ao mudar valor manualmente
+document.querySelector('#qtyInput').addEventListener('input', () => {
+  const unitPrice = getUnitPrice();
+  showPriceStats(unitPrice);
+});
+
+// Eventos dos botões + e −
+document.querySelectorAll('.qty-btn').forEach(button => {
+  button.addEventListener('click', () => {
+    const qtyInput = document.querySelector('#qtyInput');
+    let currentValue = parseInt(qtyInput.value, 10);
+
+    if (button.classList.contains('increment')) {
+      qtyInput.value = currentValue + 1;
+    } else if (button.classList.contains('decrement')) {
+      qtyInput.value = Math.max(1, currentValue - 1); // nunca menor que 1
+    }
+
+    const unitPrice = getUnitPrice();
+    showPriceStats(unitPrice);
+  });
+});
+
+
+
+function closePopover() {
+  overlayPopover.setAttribute('style', 'display:none');
+  document.body.style.overflow = '';
+	
+  popover.hidePopover();
+	popover.style.transform = 'translate(-50%, -50%) scale(0)';
+	
+	popover2.hidePopover();
+	popover2.style.transform = 'translate(-50%, -50%) scale(0)';
+	
+	popover3.hidePopover();
+	popover3.style.transform = 'translate(-50%, -50%) scale(0)';
+}
+
+
+
+// Fecha ao clicar no X
+Array.from(document.querySelectorAll('.close-btn')).forEach(elm =>{
+	elm.addEventListener('click', (e)=>{
+		console.log(e.target);
+		document.getElementById('itemPopover').hidePopover();
+		closePopover();
+		
+		
+	});
+})
+
+
+//closeBtn.addEventListener('click', closePopover);
+//document.querySelector('#closePopover2Btn').addEventListener('click', closePopover);
+
+
+
+// Detecta quando o popover for fechado (por ESC ou clique fora)
+popover.addEventListener('toggle', () => {
+  if (!popover.matches(':popover-open')) {
+    closePopover(); // garante que overlay e scroll sejam liberados também
+  }
+});
+
+overlayPopover.addEventListener('click', ()=>{
+	closePopover();
+});
+
+document.addEventListener('keydown', (event) => {
+  const popover = document.getElementById('itemPopover');
+  if (event.key === 'Escape' && popover.matches(':popover-open') || event.key === 'Escape' && popover2.matches(':popover-open')) {
+    closePopover();
+  }
+	
+	if (event.key === 'Escape' && document.querySelector('nav.active')) {
+			document.querySelector("nav").classList.toggle("active");
+  }
+	
+});
+let carrinho = {};
+const btnAddToCart = document.querySelector('.add-to-cart-btn');
+let objCarrinho = {};
+
+btnAddToCart.addEventListener('click', () => {
+  const nome = document.querySelector('.product-title').textContent;
+  
+  objCarrinho[nome] = {
+    id: document.querySelector('.product-id').textContent,
+    tipo: document.querySelector('.product-type').textContent,
+    precoUnitario: document.querySelector('.item-price').textContent,
+    description:  document.querySelector('.product-description').textContent,
+		precoTotal: document.querySelector('.item-price-total').textContent,
+    quantidade: document.querySelector('.qty-input').value,
+		imgSrc: document.querySelector('.product-image').src,
+		name: nome,
+  };
+	
+	//console.log(objCarrinho[nome]);
+
+  
+	closePopover();
+});
+
+cartBtn.addEventListener('click', () => {
+  const listaCarrinho = document.querySelector('#lista-carrinho');
+  listaCarrinho.innerHTML = ''; // limpa a lista antes de montar novamente
+  const carrinhoAtual = objCarrinho;
+
+  // Verifica se está vazio
+  if (Object.keys(carrinhoAtual).length === 0) {
+    listaCarrinho.innerHTML = "<li style='color: gray;'>Empty cart 😞</li>";
+  } else {
+    // Itera sobre os itens
+    Object.entries(carrinhoAtual).forEach(([nome, item]) => {
+      const li = document.createElement('li');
+      li.innerHTML = `
+        <img src="${item.imgSrc}" alt="${nome}" class='cartImgThumb'>
+				<div><strong>${nome}</strong> 
+        <small>${item.tipo} | ${item.id}</small></div>
+        <span>${item.quantidade} x ${item.precoUnitario} </span><strong>${item.precoTotal}</strong>
+				<div class="alignBtns"><button class="clear-item-btn"><i class="fa-solid fa-rectangle-xmark"></i></button><button class="add-item-btn"><i class="fa-solid fa-pen-to-square"></i></button></div>
+				
+      `;
+      li.setAttribute('data-key', `${nome}`);
+			
+			li.setAttribute('data-img', `${item.imgSrc}`);
+			
+			li.setAttribute('data-type', `${item.tipo}`);
+			
+			li.setAttribute('data-id', `${item.id}`);
+
+			li.setAttribute('data-quantidade', `${item.quantidade}`);
+			
+			li.setAttribute('data-price', `${item.precoUnitario}`);
+			
+			li.setAttribute('data-totalprice', `${item.precoTotal}`);
+			
+			li.setAttribute('data-description', `${item.description}`);
+			
+       li.setAttribute('class', 'carrinhoLi');
+			listaCarrinho.appendChild(li);
+    });
+		
+		
+  }
+	
+	let clearItemBtn = document.querySelectorAll(".clear-item-btn");
+	let addItemBtn = document.querySelectorAll(".add-item-btn");
+	
+	Array.from(clearItemBtn).forEach(elm=>{
+		elm.addEventListener('click', (e)=>{
+			let elemento = e.target.parentElement.parentElement.parentElement;
+			let liItem = document.querySelector('.carrinhoLi');
+			let delItem = liItem.firstElementChild.nextElementSibling.firstElementChild.textContent;
+			listaCarrinho.removeChild(elemento.closest(".carrinhoLi"));
+			elemento.closest(".carrinhoLi").style.display ='none';
+			console.log('removido: '+elemento.closest(".carrinhoLi").dataset.key);
+			delete objCarrinho[elemento.closest(".carrinhoLi").dataset.key];
+			
+			updateCartHeader(listaCarrinho);
+		});
+	});
+	
+	Array.from(addItemBtn).forEach(elm=>{
+		elm.addEventListener('click', (e)=>{
+			let elemento = e.target.parentElement.parentElement.parentElement;
+			//console.log(elemento.closest(".carrinhoLi").dataset.key);
+			
+			document.querySelector('.qty-input').value = elemento.closest(".carrinhoLi").dataset.quantidade;
+			document.querySelector('.product-title').textContent = elemento.closest(".carrinhoLi").dataset.key;
+			document.querySelector('.product-image').src = elemento.closest(".carrinhoLi").dataset.img;
+			document.querySelector('.product-id').textContent = elemento.closest(".carrinhoLi").dataset.id;
+			document.querySelector('.product-type').textContent = elemento.closest(".carrinhoLi").dataset.type;
+			document.querySelector('.item-price').textContent = elemento.closest(".carrinhoLi").dataset.price;
+			document.querySelector('.product-description').textContent = elemento.closest(".carrinhoLi").dataset.description;
+			document.querySelector('.item-price-total').textContent = elemento.closest(".carrinhoLi").dataset.totalprice;
+			closePopover();
+			// Abre o popover
+  overlayPopover.style.display = 'block';
+  overlayPopover.setAttribute('style', 'width:100vw;height:100vh;display:block;filter: drop-shadow(2px 4px 6px black);');
+  document.body.style.overflow = 'hidden';
+  document.querySelector('#itemPopover').style.transform = 'translate(-50%, -50%) scale(1)';
+  document.querySelector('#itemPopover').showPopover();
+		});
+	});
+	
+	
+  updateCartHeader(listaCarrinho)
+	
+	// Abre o popover
+  overlayPopover.style.display = 'block';
+  overlayPopover.setAttribute('style', 'width:100vw;height:100vh;display:block;filter: drop-shadow(2px 4px 6px black);');
+  document.body.style.overflow = 'hidden';
+  document.querySelector('#carrinhoPopover').style.transform = 'translate(-50%, -50%) scale(1)';
+  document.querySelector('#carrinhoPopover').showPopover();
+	
+	
+	
+});//fim do cartBtn click
+var masterStringNf = []
+var agrupadosPorTipo = {}
+const btnPurchase = document.getElementById('btnPurchase');
+
+function updateCartHeader(listaCarrinho){
+	document.querySelector('#lista-final').innerHTML = '';
+	let total = 0;
+
+  // Percorre cada item do carrinho
+  listaCarrinho.querySelectorAll('.carrinhoLi').forEach(item => {
+    let preco = item.getAttribute('data-totalprice');
+    if (preco) {
+      // Remove "R$" e substitui vírgula por ponto, depois converte para float
+      const valor = parseFloat(preco.replace('R$', '').replace(',', '.'));
+      total += isNaN(valor) ? 0 : valor;
+    }
+  });
+
+  // Formata o valor final para o estilo brasileiro
+  const totalFormatado = total.toLocaleString('pt-BR', {
+    style: 'currency',
+    currency: 'BRL'
+  });
+
+  // Verifica se o header já existe, se não, cria um novo
+  let header = document.querySelector('#cart-total-header');
+  if (!header) {
+    header = document.createElement('div');
+    header.id = 'cart-total-header';
+    header.style.marginTop = '1.5em';
+    header.style.fontWeight = 'bold';
+    header.style.fontSize = '1.25rem';
+		 header.style.translate = '0 0.25rem';
+		
+		
+    listaCarrinho.parentElement.insertBefore(header, listaCarrinho);
+  }
+
+  // Atualiza o conteúdo do header
+  header.textContent = `Total: ${totalFormatado}`;
+	
+	btnPurchase.addEventListener('click', () => {
+		
+		if(document.querySelector('#lista-carrinho').childElementCount >= 1 && document.querySelector('#lista-carrinho').textContent != 'Empty cart 😞'){ 
+			document.querySelector('#lista-final').innerHTML = '';
+			var agrupadosPorTipo = Object.entries(objCarrinho).reduce((acc, [nome, dados]) => {
+				const tipo = dados.tipo;
+
+				// Se ainda não existe esse tipo no acumulador, cria o array
+				if (!acc[tipo]) {
+					acc[tipo] = [];
+				}
+
+				// Adiciona o item ao array correspondente
+				acc[tipo].push({
+					nome,
+					...dados
+				});
+
+				return acc;
+			}, {});
+		showByType(agrupadosPorTipo);
+			// Mostrar no console, agrupado por tipo
+			/**/
+		}
+		
+	});
+		
+	};
+	
+
+var nIcon = ''
+function showByType(agrupadosPorTipo){
+	masterStringNf = []
+	//console.map(agrupadosPorTipo);
+	Object.entries(agrupadosPorTipo).forEach(([tipo, produtos]) => {
+		//liData.dataset.category
+		
+		
+		liData.forEach(elm =>{
+			if(elm.dataset.category === tipo){
+		//	console.log(`${elm.textContent}`);
+				masterStringNf[tipo.toLowerCase()] = [];
+				
+			} 
+		})
+		
+			
+		
+		produtos.forEach((produto,ind) => {
+			let allInfo = `${produto.id} - ${produto.nome} | ${produto.quantidade} x ${produto.precoUnitario} = ${produto.precoTotal}`;
+			masterStringNf[produto.tipo.toLowerCase()].push(allInfo);
+		});
+			
+});
+	
+	
+	document.querySelector('#lista-carrinho').innerHTML = '';
+	const listaFinal = document.querySelector('#lista-final');
+const fragment = document.createDocumentFragment();
+// Limpa a lista anterior
+listaFinal.innerHTML = '';
+
+// Cria o <li> cabeçalho com valor zero (não será numerado)
+const headerLi = document.createElement('li');
+headerLi.classList.add('notaLi');
+headerLi.setAttribute('value', '0'); // ignora a numeração
+headerLi.textContent = '#IDCode  - Description | Quantity x Price = Subtotal';
+fragment.appendChild(headerLi);
+
+// Contador manual para numerar os itens
+let index = 1;
+
+for (const listaDeProdutos of Object.values(masterStringNf)) {
+  listaDeProdutos.forEach(produto => {
+    const nli = document.createElement('li');
+    nli.classList.add('notaLi');
+    nli.textContent = produto;
+    nli.setAttribute('value', index++); // força o número correto
+    fragment.appendChild(nli);
+  });
+}
+
+listaFinal.appendChild(fragment);
+const cartTotalHeader = document.getElementById('cart-total-header');
+if (cartTotalHeader) {
+  const clone = cartTotalHeader.cloneNode(true);
+  listaFinal.insertAdjacentElement('beforeend', clone);
+	atualizaWppBtn();
+} else {
+  console.warn('Elemento com id="cart-total-header" não encontrado!');
+}
+
+	
+	//console.log(masterStringNf['cupcakes']);
+	
+	 overlayPopover.style.display = 'block';
+  overlayPopover.setAttribute('style', 'width:100vw;height:100vh;display:block;filter: drop-shadow(2px 4px 6px black);');
+  document.body.style.overflow = 'hidden';
+  popover3.style.transformOrigin = 'center center';
+	popover3.style.transform = 'translate(-50%, -50%) scale(1)';
+  popover3.showPopover();
+	
+	objCarrinho = {}
+	
+}
+
+
+
+document.querySelector('.close-cart').addEventListener('click', ()=>{
+		document.getElementById('itemPopover').hidePopover();
+		closePopover();
+	masterStringNf = {};
+	document.querySelector('#lista-final').innerHTML = '';
+	});
+
+let linguica = '';
+
+function atualizaWppBtn() {
+  linguica = ''; // limpa a string para não acumular
+  let listaFinal = document.querySelector('#lista-final').children;
+
+  Array.from(listaFinal).forEach(elm => {
+    if (elm.value > 0) {
+      let shorted = [elm.textContent].map(str => {
+        const start = str.indexOf('-') + 1;
+        const end = str.indexOf('|');
+        const endX = str.indexOf('x');
+
+        return `${str.slice(end + 1, endX).trim()} ${str.slice(start, end).trim()}`;
+      });
+
+      linguica += `* ${shorted.toString()}\n`;
+    }
+  });
+
+  console.log(linguica);
+}
+
+document.querySelector('#wppBtn').addEventListener('click', () => {
+  const textoFormatado = encodeURIComponent(linguica);
+  const urlWpp = `https://api.whatsapp.com/send/?text=${textoFormatado}&type=custom_url&app_absent=0`;
+  
+  // Redireciona para o WhatsApp
+  window.open(urlWpp, '_blank');
+});
+
+
+
+function atualizarProdutosAleatorios() {
+    const oldCards = aside.querySelectorAll(".product-card");
+
+    oldCards.forEach(card => {
+      card.style.transition = "opacity 0.5s ease";
+      card.style.opacity = "0";
+    });
+
+     setTimeout(() => {
+      oldCards.forEach(card => card.remove());
+		  mainSect.forEach(section => {
+        const cardsRdn = section.querySelectorAll(".product-card");
+
+        if (cardsRdn.length > 0) {
+          const randomIndex = Math.floor(Math.random() * cardsRdn.length);
+          const randomCard = cardsRdn[randomIndex];
+          const clone = randomCard.cloneNode(true);
+          clone.classList.remove("active");
+
+					clone.style.opacity = "0";
+          clone.style.transition = "opacity 0.5s ease";
+          aside.appendChild(clone);
+
+          requestAnimationFrame(() => {
+            clone.style.opacity = "1";
+          });
+					
+					clone.addEventListener('click', (e)=>{
+						let elm = e.target.closest(".product-card");
+						
+						/*
+						overlayPopover.style.display = 'block';
+						overlayPopover.setAttribute('style', 'width:100vw;height:100vh;display:block');
+						document.body.style.overflow = 'hidden';
+						document.querySelector('#itemPopover').style.transform = 'translate(-50%, -50%) scale(1)';
+						document.querySelector('#itemPopover').showPopover();
+						*/
+						
+						
+						document.querySelector('.qty-input').value = 1;
+			document.querySelector('.product-title').textContent = elm.lastElementChild.dataset.name;
+			document.querySelector('.product-image').src = elm.lastElementChild.dataset.image;
+			document.querySelector('.product-id').textContent = elm.dataset.numberid;
+			document.querySelector('.product-type').textContent = elm.lastElementChild.dataset.category;
+			document.querySelector('.item-price').textContent = elm.lastElementChild.dataset.price;
+		document.querySelector('.product-description').textContent = elm.lastElementChild.dataset.description;
+			document.querySelector('.item-price-total').textContent = elm.lastElementChild.dataset.price * 1;
+						//console.log(elm.lastElementChild.dataset.price);
+						openPopover(elm.lastElementChild.dataset.name, elm.lastElementChild.dataset.image, elm.lastElementChild.dataset.description, parseFloat(elm.lastElementChild.dataset.price.replace("R$", "").replace(",", ".")), elm.lastElementChild.dataset.category, String(elm.dataset.numberid).replace('0', ''));
+						
+					})
+        }
+      });
+
+    }, 500); // Tempo do fade-out
+  }
+
+
+
+  // Inicializa
+  atualizarProdutosAleatorios();
+
+  // Repetição a cada 8 segundos
+  setInterval(atualizarProdutosAleatorios, 8000);
+
+document.getElementById("menuToggle").addEventListener("click", () => {
+  document.querySelector("nav").classList.toggle("active");
+});
+
+
+
+  // Mostrar botão ao rolar
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 300) {
+      goToTopBtn.classList.add('show');
+    } else {
+      goToTopBtn.classList.remove('show');
+    }
+  });
+
+  // Voltar ao topo suavemente
+  goToTopBtn.addEventListener('click', () => {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  });
+
+const observer = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('reveal');
+        obs.unobserve(entry.target); // só anima uma vez
+      }
+    });
+  }, {
+    threshold: 0.2 // aparece pelo menos 20% do card
+  });
+
+  document.querySelectorAll('.product-card').forEach(card => {
+    observer.observe(card);
+  });
+
+
+const searchInput = document.getElementById('searchInput');
+  const searchBtn = document.querySelector('.search-icon');
+  const resultsContainer = document.getElementById('searchResults');
+
+  function pesquisarCandy(term) {
+    const termo = term.trim().toLowerCase();
+  if (termo === "") {
+    resultsContainer.innerHTML = "";
+    return;
+  }
+		
+    const resultados = [];
+
+    Object.values(myCandyShop).forEach(categoria => {
+      categoria.forEach(item => {
+        if (item.name.toLowerCase().includes(termo)) {
+          resultados.push(item.name);
+        }
+      });
+    });
+
+    mostrarResultados(resultados);
+  }
+
+  function mostrarResultados(lista) {
+  
+		resultsContainer.innerHTML = "";
+
+  if (lista.length === 0) {
+    resultsContainer.innerHTML = "<div>Nenhum item encontrado.</div>";
+    return;
+  }
+
+   lista.slice(0, 6).forEach(nome => {
+    const item = encontrarItemPorNome(nome);
+   	if (typeof nome !== 'string') return;
+
+    const itemDiv = document.createElement('div');
+    itemDiv.classList.add('result-item');
+		 itemDiv.title = item.name;
+
+    const img = document.createElement('img');
+    img.src = item.imgUrl;
+    img.alt = item.name;
+    img.classList.add('result-thumb');
+
+    const span = document.createElement('span');
+    span.textContent = item.name.length > 20 
+      ? item.name.slice(0, 28) + '...'
+      : item.name;
+
+    itemDiv.appendChild(img);
+    itemDiv.appendChild(span);
+    resultsContainer.appendChild(itemDiv);
+		 
+		itemDiv.addEventListener('click', (e) => {
+  // Busca todas as sections
+  const allSections = document.querySelectorAll('section');
+
+  let findElementText = null;
+let findElementText2 = null;
+  // Procurar o card que contém o mesmo nome
+  allSections.forEach(section => {
+    const cardst = section.querySelectorAll('.product-card');
+    cardst.forEach(cardt => {
+      const title = cardt.querySelector('.item-title');
+			const typNumber = cardt.querySelector('.data-numberid');
+			
+      if (title && title.textContent.trim() === item.name) {
+        findElementText2 = cardt; // achamos o card!
+				
+      }
+    });
+  });
+
+  // Abre o popover com os dados do item clicado
+ 
+
+	let numbId = Array.from(document.querySelectorAll('button[data-numberid]')).find(elm => {
+  return elm.dataset.name === item.name;
+});
+
+if (numbId) {
+  openPopover(
+    item.name,
+    item.imgUrl,
+    item.description,
+    item.price,
+    numbId.dataset.category,
+    numbId.dataset.numberid
+  );
+  console.log("Número do item:", numbId.dataset.numberid);
+	console.log("outro teste:", numbId.parentElement.parentElement.parentElement);
+} else {
+  console.warn("Nenhum número encontrado para:", item.name);
+}
+});
+		 
+  });
+}
+function encontrarItemPorNome(nome) {
+  for (const categoria of Object.values(myCandyShop)) {
+    for (const item of categoria) {
+      if (item.name === nome) return item;
+    }
+  }
+  return null;
+}
+
+  searchBtn.addEventListener('click', () => {
+    pesquisarCandy(searchInput.value);
+  });
+
+  searchInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      pesquisarCandy(searchInput.value);
+    }
+  });
+searchInput.addEventListener('input', () => {
+  if (searchInput.value.trim() === "") {
+    resultsContainer.innerHTML = "";
+  }
+});
+</script>
+</html>
